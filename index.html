@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ancestral Library of Indian Origin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    /* watermark */
+    body::after {
+      content: "© shishi";
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      opacity: 0.35;
+      font-size: 5px;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* basic protection */
+    body { -webkit-user-select: none; -ms-user-select: none; user-select: none; }
+    img { pointer-events: none; -webkit-user-drag: none; }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: url('https://png.pngtree.com/thumb_back/fh260/background/20231231/pngtree-vintage-yellow-paper-a-vector-image-of-torn-parchment-manuscript-fragment-image_13928421.png') 
+                  no-repeat center center fixed;
+      background-size: cover;
+      color: #4A2F12;
+      line-height: 1.6;
+      transition: background 0.5s, color 0.5s;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body.night {
+      background: #1C1C1C;
+      color: #F5F5DC;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background-color: #E6D8B0;
+      padding: 12px 10px;
+      text-align: center;
+      z-index: 1000;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      transition: background 0.5s, color 0.5s;
+    }
+
+    body.night header {
+      background-color: #333;
+      color: #F5F5DC;
+    }
+
+    header h1 { font-size: 1.4em; margin-bottom: 4px; }
+    header p { font-size: 0.85em; color: #6B4F3B; }
+    body.night header p { color: #DDD; }
+
+    nav {
+      margin-top: 6px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #4A2F12;
+      font-weight: bold;
+      padding: 6px 18px;
+      border-radius: 50px; 
+      background-color: #FFEBC2;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      font-size: 0.85em;
+      cursor: pointer;
+      position: relative;
+    }
+
+    nav a.active {
+      background-color: #A85C00;
+      color: #FFF7E6;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+      transform: translateY(-2px); 
+    }
+
+    nav a:hover:not(.active) {
+      background-color: #FFD580;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      transform: translateY(-2px); 
+    }
+
+    body.night nav a {
+      color: #F5F5DC;
+      background-color: #555;
+    }
+
+    body.night nav a.active {
+      background-color: #FFA500;
+      color: #1C1C1C;
+    }
+
+    body.night nav a:hover:not(.active) {
+      background-color: #FF8C00;
+      color: #FFF7E6;
+    }
+
+    .page-title {
+      max-width: 900px;
+      margin: 20px auto 10px auto;
+      padding: 15px 10px;
+      font-size: 1.8em;
+      font-weight: bold;
+      text-align: center;
+      background-color: rgba(255,235,194,0.95);
+      border-radius: 10px;
+      display: none;
+    }
+    body.night .page-title {
+      background-color: rgba(80,80,80,0.9);
+      color: #F5F5DC;
+    }
+
+    .tab-content {
+      max-width: 900px;
+      margin: 10px auto 20px auto;
+      padding: 0 10px 20px 10px;
+      display: none;
+      background-color: rgba(255, 247, 230, 0.95);
+      border-radius: 8px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      transition: background 0.5s, color 0.5s;
+    }
+
+    body.night .tab-content {
+      background-color: rgba(60,60,60,0.9);
+      color: #F5F5DC;
+    }
+
+    .accordion-item { overflow: hidden; }
+
+    .accordion-header {
+      padding: 15px 20px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.2em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s, transform 0.3s, color 0.3s;
+    }
+
+    .accordion-header:hover { 
+      background-color: rgba(241,226,198,0.8); 
+      transform: translateX(3px);
+    }
+    body.night .accordion-header:hover { 
+      background-color: rgba(255,165,0,0.2);
+      transform: translateX(3px);
+    }
+
+    .accordion-header::after {
+      content:'+'; font-size:1.5em; transition:0.3s;
+    }
+
+    .accordion-header.active::after { content:'-'; }
+
+    .accordion-content {
+      padding: 0 20px 15px 20px;
+      display: none;
+    }
+
+    #toTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #A85C00;
+      color: #FFF7E6;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.5em;
+      cursor: pointer;
+      z-index: 1000;
+      transition: transform 0.3s ease, background-color 0.3s;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+
+    #toTop:hover {
+      transform: rotate(360deg) scale(1.2);
+      background-color: #FF8C00;
+    }
+
+    #themeToggle {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      background-color: #FFD700;
+      color: #4A2F12;
+      border: none;
+      border-radius: 25px;
+      padding: 10px 15px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 1000;
+      transition: background 0.3s, transform 0.3s;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+
+    #themeToggle:hover { transform: scale(1.1); background-color: #FFA500; }
+
+    /* Snowflakes */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: white;
+      font-size: 1em;
+      pointer-events: none;
+      z-index: 999;
+      user-select: none;
+      opacity: 0.8;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+
+<body>
+
+<header id="site-header">
+  <h1>Ancestral Library of Indian Origin</h1>
+  <p>Explore the rich heritage and knowledge of Indian ancestry</p>
+
+  <nav id="tab-nav">
+    <a data-tab="about" class="active">About</a>
+    <a data-tab="history">History</a>
+    <a data-tab="culture">Culture</a>
+    <a data-tab="science">Science & Innovation</a>
+    <a data-tab="arts">Arts & Literature</a>
+  </nav>
+</header>
+
+<!-- PAGE TITLES -->
+<div id="page-about" class="page-title">About</div>
+<div id="page-history" class="page-title">History</div>
+<div id="page-culture" class="page-title">Culture</div>
+<div id="page-science" class="page-title">Science & Innovation</div>
+<div id="page-arts" class="page-title">Arts & Literature</div>
+
+<!-- CONTENT SECTIONS -->
+<div id="about" class="tab-content" style="display:block;">
+  <div class="accordion-item">
+    <div class="accordion-header active">ℹ️ About</div>
+    <div class="accordion-content" style="display:block;">
+      <p>This library showcases India's rich heritage, culture, and contributions across generations.
+      Ideal for students, lecturers, and anyone interested in Indian ancestry.</p>
+      <p>We curate materials from ancient manuscripts, regional folklores, oral traditions, and modern research
+      to provide a holistic understanding of Indian origin and identity. Use the tabs above to explore each
+      domain in depth.</p>
+    </div>
+  </div>
+</div>
+
+<div id="history" class="tab-content">
+  <div class="accordion-item">
+    <div class="accordion-header">📜 History</div>
+    <div class="accordion-content">
+      <h3>Dawn of Civilization – Indus Valley Legacy</h3>
+      <p>The Indus Valley Civilization (c. 3300–1300 BCE) was one of the world’s earliest urban societies. Excavations
+      at Harappa and Mohenjo-Daro reveal planned cities, drainage systems, and craft specializations that illuminate
+      early South Asian urban life.</p>
+
+      <h3>The Vedic Age – Language and Rituals</h3>
+      <p>Vedic texts (c. 1500–500 BCE) consolidated religious, social, and linguistic traditions. Composed in early
+      Sanskrit, these hymns and ritual manuals shaped the subcontinent's philosophical and linguistic heritage.</p>
+
+      <h3>Tribal Guardians – Ancient Lineages</h3>
+      <p>India’s tribal communities preserve unique cultural practices and genetic lineages that predate many state
+      formations, offering vital insights into pre-urban and hunter-gatherer traditions.</p>
+
+      <h3>Dravidian Roots – Southern Origins</h3>
+      <p>Dravidian-speaking groups of South India have rich linguistic and literary histories, with classical Tamil literature
+      dating back two millennia and continuing cultural continuities in language, art, and ritual.</p>
+
+      <h3>Steppe Connections – Northern Influences</h3>
+      <p>Migrations from the Eurasian Steppe and Central Asia contributed to the genetic and cultural mosaic of northern
+      South Asia at different times in prehistory and history.</p>
+
+      <h3>Ancient Agriculture – Seeds of Civilization</h3>
+      <p>Early farming of wheat, barley, rice and millet formed the bedrock of settled life, enabling population growth
+      and the rise of complex societies across the subcontinent.</p>
+
+      <h3>Maritime Links – India Beyond Borders</h3>
+      <p>India’s ancient maritime networks connected it to Southeast Asia, the Arabian Peninsula, and East Africa,
+      spreading goods, ideas, and religious traditions across the Indian Ocean.</p>
+
+      <h3>Genetic Mosaic – The Indian Genome</h3>
+      <p>Modern Indian populations are genetically diverse, reflecting millennia of migrations, admixture, and isolation.
+      Recent genomic studies highlight multiple ancestral components and region-specific histories.</p>
+
+      <h3>Language and Lineage – Sanskrit to Tamil</h3>
+      <p>The subcontinent’s linguistic diversity—from Sanskrit and Prakrits to Dravidian and Tibeto-Burman languages—mirrors
+      deep and layered human histories.</p>
+
+      <h3>Cultural Echoes – Festivals and Traditions</h3>
+      <p>Many contemporary Indian festivals, rituals, and seasonal practices trace their origins to agricultural cycles,
+      ancient calendars, and localized cult traditions that predate modern religious identities.</p>
+
+      <h3>Ancient Art and Architecture</h3>
+      <p>Temple sculptures, rock-cut architecture, and mural traditions record religious narratives and technical skill across
+      centuries, from Ajanta and Ellora to Dravidian and Nagara temples.</p>
+
+      <h3>Your Ancestral Story</h3>
+      <p>Understanding India’s ancestry connects past and present—encouraging respect for diverse traditions while using
+      modern tools to trace historical continuities.</p>
+    </div>
+  </div>
+</div>
+
+<div id="culture" class="tab-content">
+  <div class="accordion-item">
+    <div class="accordion-header">🎨 Culture</div>
+    <div class="accordion-content">
+      <h3>The Diversity of Indian Culture</h3>
+      <p>India’s culture is a vibrant mosaic of languages, religions, and regional traditions. Each state and community
+      contributes distinct customs, culinary styles, and artistic expressions.</p>
+
+      <h3>Festivals – Celebrating Life</h3>
+      <p>From Diwali and Holi to regional harvest festivals like Pongal and Bihu, celebrations mark seasonal cycles,
+      religious narratives, and communal identity.</p>
+
+      <h3>Traditional Music & Dance</h3>
+      <p>Bharatanatyam, Kathak, Odissi, Kuchipudi, Kathakali and many folk forms preserve musical systems and storytelling
+      techniques passed down through generations.</p>
+
+      <h3>Language and Literature</h3>
+      <p>Indian literature spans Vedic hymns, Sangam poetry, medieval devotional works, and modern novels and plays across
+      numerous languages.</p>
+
+      <h3>Indian Cuisine</h3>
+      <p>A culinary heritage shaped by regional crops, trade, and climate. From dosa and idli to biryani and dal, flavors
+      reflect local ingredients and historical influences.</p>
+
+      <h3>Clothing and Textiles</h3>
+      <p>India’s textile traditions—banarasi brocades, ikat, bandhani, and khadi—represent sophisticated weaving,
+      dyeing, and embroidery techniques.</p>
+
+      <h3>Architecture</h3>
+      <p>Traditional architecture ranges from vernacular homes to monumental temple complexes and forts, each adapted
+      to local materials and climate.</p>
+
+      <h3>Folk Tales</h3>
+      <p>Panchatantra, folktales, and oral epics transmit moral lessons, social history, and regional wisdom across
+      generations.</p>
+
+      <h3>Spiritual Traditions</h3>
+      <p>Yoga, meditation, and devotional practices form part of India’s living spiritual heritage, with both local and
+      pan-Indian variations.</p>
+
+      <h3>Art and Handicrafts</h3>
+      <p>Madhubani painting, Pattachitra, wood carving, and tribal crafts showcase artisanal skill and regional aesthetics.</p>
+
+      <h3>Cinema</h3>
+      <p>Bollywood and regional cinema are powerful cultural forces that shape language, fashion, and public discourse.</p>
+
+      <h3>Preservation</h3>
+      <p>Museums, archives, and community initiatives work to preserve languages, crafts, and oral histories for future generations.</p>
+    </div>
+  </div>
+</div>
+
+<div id="science" class="tab-content">
+  <div class="accordion-item">
+    <div class="accordion-header">🔬 Science & Innovation</div>
+    <div class="accordion-content">
+      <h3>Ancient Scientific Wisdom</h3>
+      <p>India’s scholars made early advances in astronomy, medicine, metallurgy, and mathematics that influenced
+      neighboring regions.</p>
+
+      <h3>Ayurveda</h3>
+      <p>Ayurveda, a traditional medical system, emphasizes balance, herbal formulations, and lifestyle interventions.
+      Classical texts like Charaka and Sushruta remain foundational references.</p>
+
+      <h3>Mathematics and Zero</h3>
+      <p>Indian mathematicians made crucial contributions, including place-value notation and the conceptualization
+      of zero, enabling developments in algebra and arithmetic.</p>
+
+      <h3>Astronomy</h3>
+      <p>Works such as Aryabhatiya and Surya Siddhanta discuss planetary motions, eclipses, and calendrical calculations.</p>
+
+      <h3>Metallurgy</h3>
+      <p>Advanced metalworking, exemplified by the iron pillar of Delhi and exquisite bronzes from the south,
+      demonstrate high technical skill.</p>
+
+      <h3>Architecture & Engineering</h3>
+      <p>Stepwells, water harvesting systems, and temple engineering show sophisticated civil engineering adapted
+      to local environments.</p>
+
+      <h3>Textiles</h3>
+      <p>Innovations in dyeing and weaving helped create tradeable textiles that were highly prized across regions.</p>
+
+      <h3>Surgery</h3>
+      <p>Sushruta’s surgical treatises describe procedures, instruments, and clinical observations notable even
+      by later standards.</p>
+
+      <h3>Environmental Knowledge</h3>
+      <p>Traditional water management, agricultural calendars, and local ecological knowledge contributed to
+      sustainable practices in many regions.</p>
+
+      <h3>Navigation</h3>
+      <p>Ancient Indian sailors navigated the Indian Ocean using astronomical knowledge and monsoon wind patterns.</p>
+
+      <h3>Modern Innovations</h3>
+      <p>Contemporary India continues to contribute to IT, space research, medicine, and renewable energy,
+      connecting ancient wisdom to modern technologies.</p>
+    </div>
+  </div>
+</div>
+
+<div id="arts" class="tab-content">
+  <div class="accordion-item">
+    <div class="accordion-header">🎭 Arts & Literature</div>
+    <div class="accordion-content">
+      <h3>Literature</h3>
+      <p>Indian literature includes Vedic hymns, epics like Mahabharata and Ramayana, Bhakti poetry, medieval prose,
+      and modern novels across multiple languages.</p>
+
+      <h3>Visual Arts</h3>
+      <p>Mural paintings, miniature art, and temple sculptures depict religious narratives and social life with
+      remarkable skill.</p>
+
+      <h3>Performing Arts</h3>
+      <p>Classical dance, music, and theater—such as Kathak, Bharatanatyam, Odissi, and Kuchipudi—are passed
+      down through rigorous teacher-disciple traditions.</p>
+
+      <h3>Crafts & Handicrafts</h3>
+      <p>Woodwork, pottery, embroidery, and metalwork showcase regional aesthetics, creativity, and functional artistry.</p>
+
+      <h3>Folk Arts</h3>
+      <p>Storytelling, puppetry, and local music preserve community histories and teach moral and social values.</p>
+
+      <h3>Modern Arts</h3>
+      <p>Indian modernists in painting, sculpture, and film have blended traditional themes with contemporary
+      techniques to global acclaim.</p>
+
+      <h3>Cinema</h3>
+      <p>Regional and national films influence culture, language, and social perspectives, with Bollywood and
+      parallel cinema contributing to a global audience.</p>
+
+      <h3>Preservation</h3>
+      <p>Museums, galleries, libraries, and digital archives protect ancient manuscripts, visual arts, and literature
+      for future generations.</p>
+    </div>
+  </div>
+</div>
+
+<div id="toTop" data-tooltip="Scroll to Top ↑">↑</div>
+<button id="themeToggle">Day/Night</button>
+
+<script>
+  // --- PROTECTIONS ---
+  document.addEventListener('contextmenu', event => event.preventDefault());
+  document.onkeydown = function(e){
+    if (e.keyCode == 123) return false; 
+    if (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 67 || e.keyCode == 74)) return false;
+    if (e.ctrlKey && (e.keyCode == 85 || e.key === 'u' || e.key === 'U')) return false;
+  };
+
+  // --- ACCORDION ---
+  function setupAccordion(tabContent) {
+    const headers = tabContent.querySelectorAll('.accordion-header');
+    headers.forEach(header => {
+      header.addEventListener('click', () => {
+        const content = header.nextElementSibling;
+        const isActive = header.classList.contains('active');
+        headers.forEach(h => h.classList.remove('active'));
+        tabContent.querySelectorAll('.accordion-content').forEach(c => c.style.display = 'none');
+        if (!isActive) { header.classList.add('active'); content.style.display = 'block'; }
+        setTimeout(() => {
+          const pageTitle = document.getElementById('page-' + tabContent.id);
+          const headerHeight = document.getElementById('site-header').offsetHeight;
+          if (pageTitle && pageTitle.style.display !== 'none') {
+            const y = pageTitle.getBoundingClientRect().top + window.scrollY - headerHeight - 5;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+          } else {
+            const y = header.getBoundingClientRect().top + window.scrollY - headerHeight - 5;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+          }
+        }, 80);
+      });
+    });
+  }
+  document.querySelectorAll('.tab-content').forEach(tc => setupAccordion(tc));
+
+  // --- TAB NAV ---
+  const tabs = document.querySelectorAll('#tab-nav a');
+  const contents = document.querySelectorAll('.tab-content');
+  const titles = document.querySelectorAll('.page-title');
+  function showTab(targetId) {
+    tabs.forEach(t => t.classList.toggle('active', t.getAttribute('data-tab') === targetId));
+    contents.forEach(c => c.style.display = 'none');
+    titles.forEach(t => t.style.display = 'none');
+    const content = document.getElementById(targetId);
+    const title = document.getElementById('page-' + targetId);
+    if (content) content.style.display = 'block';
+    if (title) title.style.display = 'block';
+    const firstHeader = content.querySelector('.accordion-item .accordion-header');
+    const firstContent = firstHeader ? firstHeader.nextElementSibling : null;
+    if (content) {
+      content.querySelectorAll('.accordion-header').forEach(h => h.classList.remove('active'));
+      content.querySelectorAll('.accordion-content').forEach(c => c.style.display = 'none');
+      if (firstHeader) { firstHeader.classList.add('active'); if (firstContent) firstContent.style.display = 'block'; }
+    }
+    setTimeout(() => {
+      const headerHeight = document.getElementById('site-header').offsetHeight;
+      if (title) { const y = title.getBoundingClientRect().top + window.scrollY - headerHeight - 5; window.scrollTo({ top: y, behavior: 'smooth' }); }
+      else if (content) { const y = content.getBoundingClientRect().top + window.scrollY - headerHeight - 5; window.scrollTo({ top: y, behavior: 'smooth' }); }
+    }, 60);
+  }
+  tabs.forEach(tab => { tab.addEventListener('click', () => showTab(tab.getAttribute('data-tab'))); });
+  document.addEventListener('DOMContentLoaded', () => { showTab(document.querySelector('#tab-nav a.active').getAttribute('data-tab')); });
+
+  // --- Scroll to top ---
+  const toTop = document.getElementById('toTop');
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  window.addEventListener('scroll', () => { toTop.style.display = window.scrollY > 300 ? 'flex' : 'none'; });
+  toTop.style.display = 'none';
+
+  // --- Theme toggle ---
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click', () => document.body.classList.toggle('night'));
+
+  // --- Snowflake effect ---
+  const snowflakeChars = ['❄','❅','❆'];
+  function createSnowflake() {
+    const snowflake = document.createElement('div');
+    snowflake.classList.add('snowflake');
+    snowflake.style.left = Math.random() * window.innerWidth + 'px';
+    snowflake.style.fontSize = (Math.random() * 18 + 8) + 'px';
+    snowflake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+    snowflake.style.opacity = Math.random();
+    snowflake.textContent = snowflakeChars[Math.floor(Math.random() * snowflakeChars.length)];
+    document.body.appendChild(snowflake);
+    setTimeout(() => snowflake.remove(), 10000);
+  }
+  setInterval(createSnowflake, 200);
+</script>
+
+<footer style="text-align:center; font-size:12px; opacity:0.7; margin-top:40px;">
+© Shishi, 2025<br>
+Disclaimer: Any unauthorized copying, reproduction, customized formatting, or use of the contents is strictly prohibited. Violation of this policy may result in penalties and legal action for breach of rights.
+</footer>
+</body>
+</html>
